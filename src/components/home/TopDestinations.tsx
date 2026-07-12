@@ -1,6 +1,6 @@
-import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
+import { TiltCard } from "@/components/home/TiltCard";
 
 const destinations = [
   {
@@ -40,25 +40,23 @@ export function TopDestinations() {
 
         <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-3">
           {destinations.map((dest, i) => (
-            <Link
+            <TiltCard
               key={dest.name}
               href={`/tours?q=${encodeURIComponent(dest.name.split(",")[0])}`}
-              className={`group relative block overflow-hidden rounded-2xl shadow-sm ${
-                i === 0 ? "col-span-2 h-64 sm:col-span-1 sm:row-span-2 sm:h-full" : "h-40 sm:h-52"
-              }`}
+              className={i === 0 ? "col-span-2 h-64 sm:col-span-1 sm:row-span-2 sm:h-full" : "h-40 sm:h-52"}
             >
               <Image
                 src={dest.image}
                 alt={dest.name}
                 fill
                 sizes="(max-width: 640px) 50vw, 33vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/10 to-transparent" />
               <span className="absolute bottom-3 left-4 text-sm font-semibold text-white sm:text-base">
                 {dest.name}
               </span>
-            </Link>
+            </TiltCard>
           ))}
         </div>
       </Container>

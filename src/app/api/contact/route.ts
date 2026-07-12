@@ -1,0 +1,17 @@
+import { NextRequest, NextResponse } from "next/server";
+import { connectDB } from "@/lib/db";
+import ContactMessage from "@/models/ContactMessage";
+import { contactSchema } from "@/lib/validators";
+
+export async function POST(req: NextRequest) {
+  const body = await req.json();
+  const parsed = contactSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
+  }
+
+  await connectDB();
+  await ContactMessage.create(parsed.data);
+
+  return NextResponse.json({ success: true }, { status: 201 });
+}

@@ -55,4 +55,4 @@ export const CATEGORY_DEFAULT_IMAGE: Record<TourCategory, string> = {
   Cruise: "https://images.unsplash.com/photo-1548574505-5e239809ee19?q=80&w=1600&auto=format&fit=crop",
 };
 
-export const PROTECTED_PATHS = ["/tours/add", "/tours/manage", "/bookings"];
+export const PROTECTED_PATHS = ["/tours/add", "/tours/manage", "/bookings", "/profile"];

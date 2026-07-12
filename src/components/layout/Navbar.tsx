@@ -67,10 +67,18 @@ export function Navbar() {
           )}
           {!loading && user && (
             <div className="flex items-center gap-3">
-              <span className="flex items-center gap-1.5 text-sm font-medium text-slate-700">
+              <Link
+                href="/profile"
+                className={cn(
+                  "flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-sm font-medium transition-colors",
+                  pathname === "/profile"
+                    ? "bg-teal-50 text-teal-700"
+                    : "text-slate-700 hover:bg-slate-100"
+                )}
+              >
                 <UserCircle size={18} className="text-teal-700" />
                 {user.name.split(" ")[0]}
-              </span>
+              </Link>
               <button
                 onClick={handleLogout}
                 className="flex items-center gap-1.5 rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
@@ -127,13 +135,26 @@ export function Navbar() {
                 </>
               )}
               {!loading && user && (
-                <button
-                  onClick={handleLogout}
-                  className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
-                >
-                  <LogOut size={15} />
-                  Logout
-                </button>
+                <>
+                  <Link
+                    href="/profile"
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "flex items-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-medium",
+                      pathname === "/profile" ? "bg-teal-50 text-teal-700" : "text-slate-600 hover:bg-slate-100"
+                    )}
+                  >
+                    <UserCircle size={16} />
+                    My Profile
+                  </Link>
+                  <button
+                    onClick={handleLogout}
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                  >
+                    <LogOut size={15} />
+                    Logout
+                  </button>
+                </>
               )}
             </div>
           </Container>

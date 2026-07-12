@@ -32,5 +32,5 @@ function redirectToLogin(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/tours/add", "/tours/manage", "/bookings"],
+  matcher: ["/tours/add", "/tours/manage", "/bookings", "/profile"],
 };
